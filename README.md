@@ -145,4 +145,4 @@ npm run pack
 
 本项目采用 **[MIT License](LICENSE)** 开源。
 
-核心单浏览器 MCP/桥/扩展架构基于 MIT 开源项目 **[huashu-chrome](https://github.com/alchaincyf/huashu-chrome)**（by 花叔 `@alchaincyf`）深度二次开发与重构，在此基础上全新实现了**单桥多浏览器会话锁定路由（根治心跳抢麦）、浏览器别名与使用说明双向同步、多端口物理隔离、跨平台 Windows 锁修复、纯白缅因小猫视觉重塑与开源 Agent Skill**。
+核心单浏览器 MCP/桥/扩展架构基于 MIT 开源项目 **[huashu-chrome](https://github.com/alchaincyf/huashu-chrome)**（by 花叔 `@alchaincyf`）深度二次开发与重构，在此基础上全新实现了**单桥多浏览器会话锁定路由（根治心跳抢麦）、浏览器别名与使用说明双向同步、多端口物理隔离与跨平台 Windows 锁修复**。
