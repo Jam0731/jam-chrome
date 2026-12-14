@@ -172,10 +172,10 @@ export async function install({ yes = true, only = null, port = 8910 } = {}) {
 }
 
 function printExtensionStep() {
-  console.log('\n还差一步：在 Chrome / Edge / 指纹浏览器里安装 jam-chrome 扩展');
-  console.log(`  • 本地加载目录：${path.join(ROOT, 'extension')}`);
-  console.log(`  • 商店安装链接见仓库主页：${REPO}`);
-  console.log('  • 装好后点扩展图标打开侧栏，给每台浏览器写上「别名」和「使用说明」即可。');
+  console.log('\n还差一步：在 Chrome / Edge / 指纹浏览器里加载 jam-chrome 扩展（开发者模式）');
+  console.log(`  • 扩展目录：${path.join(ROOT, 'extension')}`);
+  console.log('  • 打开 chrome://extensions（或 edge://extensions）→ 开启「开发者模式」→「加载已解压的扩展程序」选中上方目录');
+  console.log('  • 装好后点纯白缅因小猫图标打开侧栏，给每台浏览器写上「别名」和「使用说明」即可。');
 }
 
 function alreadyConfigured(t) {

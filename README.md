@@ -82,16 +82,16 @@ node src/cli.js doctor
 
 ---
 
-## 浏览器扩展安装
+## 浏览器扩展安装（Chrome / Edge / 指纹浏览器通用，30 秒搞定）
 
-支持 **Google Chrome、Microsoft Edge、Arc、Brave 以及各类 Chromium 内核指纹浏览器**（所有需要操控的浏览器都装同一份扩展即可）：
+支持 **Google Chrome、Microsoft Edge、Arc、Brave 以及各类 Chromium 内核指纹浏览器**，完全本地加载、免商店审核等待（所有需要操控的浏览器都加载同一份扩展目录即可）：
 
-- **Chrome Web Store / Microsoft Edge Add-ons**：商店审核上架中，上架后点击「添加扩展」即可一键安装（商店包构建脚本见 `npm run pack`）。
-- **现在立刻可用（开发者模式加载）**：
-  1. 在 Chrome 打开 `chrome://extensions`（Edge 打开 `edge://extensions`）；
-  2. 开启「**开发者模式**」；
-  3. 点击「**加载已解压的扩展程序**」，选择本仓库下的 `extension/` 目录；
-  4. 点击浏览器右上角的**纯白缅因小猫**图标打开侧栏 → 填上**浏览器别名**与**使用说明** → 点击「**保存并重连**」。
+1. 获取扩展目录（二选一）：
+   - 已经 `git clone` 了本仓库 → 直接使用仓库里的 `extension/` 目录（终端运行 `node src/cli.js extension --reveal` 可直接打开文件夹）；
+   - 或者去 [Releases 页面](https://github.com/Jam0731/jam-chrome/releases) 下载 `jam-chrome-extension-v1.4.10.zip` 并解压到任意固定目录；
+2. 在 Chrome 地址栏打开 `chrome://extensions`（Edge 打开 `edge://extensions`），开启右上角「**开发者模式**」；
+3. 点击「**加载已解压的扩展程序**」，选择上一步的扩展目录；
+4. 点击浏览器右上角的**纯白缅因小猫**图标打开侧栏 → 给这台浏览器填上**别名**与**使用说明** → 点击「**保存并重连**」。
 
 ---
 
@@ -119,20 +119,17 @@ npx skills add Jam0731/jam-chrome
 
 ---
 
-## 打包商店发布包 & 开发者命令
+## 打包本地扩展分发包 & 开发者命令
 
 ```bash
 # 运行自动化测试（单桥双浏览器抗心跳抢麦、用途说明双向同步、防串台、多端口隔离）
 npm test
 
-# 打包 Chrome Web Store & Microsoft Edge Add-ons 商店发布包（自动剔除 manifest 中的开发期 key）
+# 打包通用本地扩展 zip（保留固定受信任公钥，Chrome / Edge / 指纹浏览器解压即用）
 npm run pack
 ```
 
-打包产物会输出到 `dist/` 目录：
-- `dist/jam-chrome-chrome-v1.4.10.zip`（适用于 Chrome Web Store）
-- `dist/jam-chrome-edge-v1.4.10.zip`（适用于 Microsoft Edge Add-ons）
-- `dist/store-listing.md`（中英文商店上架文案、全权限说明与隐私合规表）
+打包产物输出到 `dist/jam-chrome-extension-v1.4.10.zip`。
 
 ---
 

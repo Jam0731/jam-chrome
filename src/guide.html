@@ -49,7 +49,7 @@ a:hover{text-decoration:underline}
   <div class="card">
     <h2>2. 安装浏览器扩展（Chrome / Edge / 指纹浏览器通用）</h2>
     <ol>
-      <li>在每个需要操控的浏览器中安装 <strong>jam-chrome</strong> 扩展（商店安装，或打开 <code>chrome://extensions</code> / <code>edge://extensions</code> → 开发者模式 → 加载已解压的扩展程序，终端运行 <code>jam-chrome extension --reveal</code> 可直达扩展目录）。</li>
+      <li>在每个需要操控的浏览器中打开 <code>chrome://extensions</code>（Edge 打开 <code>edge://extensions</code>）→ 开启「开发者模式」→ 点击「加载已解压的扩展程序」，选中本项目的 <code>extension</code> 目录（在终端运行 <code>jam-chrome extension --reveal</code> 可直接弹出该目录）。</li>
       <li>点击浏览器右上角的纯白缅因小猫图标打开侧栏，在「浏览器身份与桥端口」里填写<strong>浏览器别名</strong>与<strong>使用说明</strong>（告诉 Agent 什么任务该用这台浏览器），点击「保存并重连」。</li>
       <li>安装开源 Skill（可选）：<code>npx skills add Jam0731/jam-chrome</code></li>
       <li>重启你的 AI Agent，然后运行 <code>jam-chrome doctor</code> 检查连接状态。</li>

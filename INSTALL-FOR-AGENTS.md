@@ -29,6 +29,6 @@ npx skills add Jam0731/jam-chrome
 
 ## 第 4 步：引导用户在浏览器加载扩展并标注用途
 浏览器的安全机制不允许脚本静默装扩展，请提示用户：
-1. 在 Chrome / Edge / 指纹浏览器中安装 **jam-chrome** 扩展（商店安装，或打开 `chrome://extensions` / `edge://extensions` → 开启开发者模式 → 加载已解压的扩展程序，选择 `~/.jam-chrome-app/extension`）；
+1. 在 Chrome / Edge / 指纹浏览器地址栏打开 `chrome://extensions`（Edge 为 `edge://extensions`）→ 开启「开发者模式」→ 点击「加载已解压的扩展程序」，选择 `~/.jam-chrome-app/extension`（或从 Releases 下载解压后的 `jam-chrome-extension` 目录）；
 2. 点击工具栏上的 **纯白缅因小猫** 图标打开侧栏，给每台浏览器填写**别名**与**使用说明**（告诉 Agent 什么任务该用这台浏览器），点击「保存并重连」；
 3. 重启 Agent，运行 `node ~/.jam-chrome-app/src/cli.js doctor` 验证桥和扩展全部变绿即可！

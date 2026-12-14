@@ -1,6 +1,6 @@
-// 打包 Chrome Web Store 与 Microsoft Edge Add-ons 商店发布包
-// 关键处理：Chrome 与 Edge 商店均禁止 manifest.json 中保留开发期固定公钥 "key"，
-// 本脚本会复制 extension/ 到临时构建目录、移除 "key" 字段并打包为干净的 .zip。
+// 打包通用本地扩展 zip（Chrome / Microsoft Edge / 各类 Chromium 指纹浏览器通用）
+// 保留 manifest.json 中的固定公钥 "key"，确保全球用户下载解压并开启开发者模式加载后，
+// 自动获得固定受信任扩展 ID（kinckmdknelkbccjpnkalcfkldjjgamm），开箱即连本地桥无需额外配置。
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -13,6 +13,13 @@ const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
 const version = pkg.version;
 
 fs.mkdirSync(DIST_DIR, { recursive: true });
+
+// 清理旧构建产物
+for (const f of fs.readdirSync(DIST_DIR)) {
+  if (f.endsWith('.zip') || f.startsWith('_stage_')) {
+    fs.rmSync(path.join(DIST_DIR, f), { recursive: true, force: true });
+  }
+}
 
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
@@ -38,26 +45,16 @@ function zipDir(dir, zipPath) {
   }
 }
 
-function buildTarget(target) {
-  const stage = path.join(DIST_DIR, `_stage_${target}`);
-  fs.rmSync(stage, { recursive: true, force: true });
-  copyDir(EXT_DIR, stage);
+const stage = path.join(DIST_DIR, '_stage_local');
+copyDir(EXT_DIR, stage);
 
-  const mfPath = path.join(stage, 'manifest.json');
-  const mf = JSON.parse(fs.readFileSync(mfPath, 'utf8'));
-  // 商店提交必须移除开发期固定 key（商店签名后会自动分配正式 Extension ID）
-  delete mf.key;
-  if (target === 'edge') {
-    mf.minimum_chrome_version = mf.minimum_chrome_version || '116';
-  }
-  fs.writeFileSync(mfPath, JSON.stringify(mf, null, 2) + '\n', 'utf8');
-
-  const outZip = path.join(DIST_DIR, `jam-chrome-${target}-v${version}.zip`);
-  zipDir(stage, outZip);
-  fs.rmSync(stage, { recursive: true, force: true });
-  const kb = (fs.statSync(outZip).size / 1024).toFixed(1);
-  console.log(`✅ Built ${path.relative(ROOT, outZip)} (${kb} KB)`);
+const mf = JSON.parse(fs.readFileSync(path.join(stage, 'manifest.json'), 'utf8'));
+if (!mf.key) {
+  throw new Error('extension/manifest.json 缺少固定公钥 key，本地解压加载将无法获得稳定受信任扩展 ID');
 }
 
-buildTarget('chrome');
-buildTarget('edge');
+const outZip = path.join(DIST_DIR, `jam-chrome-extension-v${version}.zip`);
+zipDir(stage, outZip);
+fs.rmSync(stage, { recursive: true, force: true });
+const kb = (fs.statSync(outZip).size / 1024).toFixed(1);
+console.log(`✅ Built ${path.relative(ROOT, outZip)} (${kb} KB, fixed key preserved)`);
