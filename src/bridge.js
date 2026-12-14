@@ -8,6 +8,7 @@ import {
   DEFAULT_PORT,
   PROFILE,
   LOCK_FILE,
+  LOG_FILE,
   writeBridgeInfo,
   newToken,
   tokenEquals,
@@ -55,6 +56,8 @@ export function startBridge({
   tickMs = 20000,
   extensionIds,
   persistNames = writeInfo,
+  keepAlive = false,
+  logToFile = false,
 } = {}) {
   ensureHome();
 
@@ -820,7 +823,14 @@ export function startBridge({
     for (const a of agents) send(a, obj);
   }
   function log(m) {
-    console.log(`[${new Date().toLocaleTimeString('zh-CN')}] ${m}`);
+    const line = `[${new Date().toLocaleTimeString('zh-CN')}] ${m}`;
+    console.log(line);
+    if (logToFile) {
+      try {
+        ensureHome();
+        fs.appendFileSync(LOG_FILE, line + '\n');
+      } catch {}
+    }
   }
 
   const ready = new Promise((resolve) => {
@@ -867,7 +877,7 @@ export function startBridge({
         e.terminate();
       }
     }
-    if (writeInfo && agents.size === 0 && !orderedLiveExtensions().length && Date.now() - lastActivity > IDLE_EXIT_MS) {
+    if (writeInfo && !keepAlive && agents.size === 0 && !orderedLiveExtensions().length && Date.now() - lastActivity > IDLE_EXIT_MS) {
       log('空闲超时，桥自行退出');
       process.exit(0);
     }

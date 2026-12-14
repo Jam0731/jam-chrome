@@ -50,7 +50,13 @@ switch (cmd) {
 
   case 'bridge': {
     const { startBridge } = await import('./bridge.js');
-    startBridge({ port: DEFAULT_PORT, profile: PROFILE, foreground: has('--foreground') });
+    startBridge({
+      port: DEFAULT_PORT,
+      profile: PROFILE,
+      foreground: has('--foreground'),
+      keepAlive: has('--keepalive'),
+      logToFile: has('--log-file'),
+    });
     break;
   }
 
