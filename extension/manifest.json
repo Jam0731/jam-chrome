@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "jam-chrome",
+  "version": "1.4.10",
+  "description": "jam-chrome：支持多端口物理隔离与单桥多浏览器并发操控的 AI 浏览器扩展（基于 huashu-chrome 二次开发）",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo4WBC6DV/GFSsqZM8JbNmhabnlnQAnBuaVfxOBMkL8+Xqkg7B6IKUFfIA7IFA7Q8uyeL1H0tzUb1a2IvronCIYh8gxJSRl8ExybrLwChHsCWaNyF1oXd8AR6zXR6gS9NhRq5Qk88DleEqMbcvIG5hFnv7Dyu8uG7SJho1r6VTrBLNt4/6kF+prN0Boyb28rvIaWE9eumnWf0q5bhCHW0zvZi6UmDwhl+kAvRS+8O11vXON70BPyGsL3tuv5N+D8l3W78ssgy68UL0S/XmCei9iQQ4CSCIIwF0MFEeY+ySLCt9KVefpxae1GdKWn7YpbASTCTMxV2bvaYTkMzzSC0gQIDAQAB",
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "jam-chrome"
+  },
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "storage",
+    "alarms",
+    "offscreen",
+    "downloads",
+    "sidePanel",
+    "notifications",
+    "debugger"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  }
+}

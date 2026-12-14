@@ -1,0 +1,55 @@
+{
+  "name": "jam-chrome",
+  "version": "1.4.10",
+  "description": "Multi-browser MCP server & Chrome/Edge extension with session pinning, browser purpose notes, and multi-port isolation.",
+  "type": "module",
+  "bin": {
+    "jam-chrome": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "extension",
+    "skills",
+    "docs",
+    "assets",
+    "README.md",
+    "PRIVACY.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "mcp": "node src/cli.js mcp",
+    "bridge": "node src/cli.js bridge --foreground",
+    "install-mcp": "node src/cli.js install",
+    "doctor": "node src/cli.js doctor",
+    "pack": "node scripts/pack-extension.mjs",
+    "test": "node --test test/jam-multi.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "ws": "^8.18.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jam0731/jam-chrome.git"
+  },
+  "homepage": "https://github.com/Jam0731/jam-chrome#readme",
+  "bugs": {
+    "url": "https://github.com/Jam0731/jam-chrome/issues"
+  },
+  "keywords": [
+    "mcp",
+    "chrome-extension",
+    "edge-extension",
+    "multi-browser",
+    "fingerprint-browser",
+    "browser-automation",
+    "ai-agent",
+    "skill",
+    "jam-chrome"
+  ],
+  "license": "MIT",
+  "author": "Jam (Jam0731) — forked & extended from huashu-chrome by alchaincyf"
+}

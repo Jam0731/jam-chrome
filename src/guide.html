@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jam-chrome · 安装向导</title>
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;
+  --accent:#0284c7;--ok:#16a34a;--bad:#dc2626;--soft:#f1f5f9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:42px 20px 64px}
+header{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+header img{width:64px;height:64px;border-radius:50%}
+h1{margin:0;font-size:26px}
+.sub{color:var(--mute);font-size:14px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:18px}
+h2{margin:0 0 10px;font-size:16px}
+.agent{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.agent:last-child{border-bottom:0}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+.st{margin-left:auto;font-size:12.5px;color:var(--mute)}
+ol{margin:8px 0 0;padding-left:20px}
+li{margin:6px 0}
+code{background:var(--soft);padding:2px 6px;border-radius:6px;font:13px ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.foot{margin-top:24px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="data:image/png;base64,{{ICON}}" alt="jam-chrome" />
+    <div>
+      <h1>jam-chrome v{{VERSION}}</h1>
+      <div class="sub">多浏览器并发操控 MCP &amp; Chrome / Edge 扩展 · 纯白缅因小猫版</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>1. 已配置的 AI Agent（{{AGENT_COUNT}}）</h2>
+    {{AGENT_ROWS}}
+  </div>
+
+  <div class="card">
+    <h2>2. 安装浏览器扩展（Chrome / Edge / 指纹浏览器通用）</h2>
+    <ol>
+      <li>在每个需要操控的浏览器中安装 <strong>jam-chrome</strong> 扩展（商店安装，或打开 <code>chrome://extensions</code> / <code>edge://extensions</code> → 开发者模式 → 加载已解压的扩展程序，终端运行 <code>jam-chrome extension --reveal</code> 可直达扩展目录）。</li>
+      <li>点击浏览器右上角的纯白缅因小猫图标打开侧栏，在「浏览器身份与桥端口」里填写<strong>浏览器别名</strong>与<strong>使用说明</strong>（告诉 Agent 什么任务该用这台浏览器），点击「保存并重连」。</li>
+      <li>安装开源 Skill（可选）：<code>npx skills add Jam0731/jam-chrome</code></li>
+      <li>重启你的 AI Agent，然后运行 <code>jam-chrome doctor</code> 检查连接状态。</li>
+    </ol>
+  </div>
+
+  <div class="foot">
+    开发版固定扩展 ID：<code>{{EXT_ID}}</code> · 开源仓库：<a href="{{REPO}}" target="_blank" rel="noopener">{{REPO}}</a>
+  </div>
+</div>
+</body>
+</html>
