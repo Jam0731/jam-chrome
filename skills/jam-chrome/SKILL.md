@@ -37,6 +37,7 @@ description: Control multiple real Chrome, Microsoft Edge, and fingerprint brows
 1. **Work in background tabs with explicit `tabId`**:
    - Start new workflows with `tabs(action:"new", url:"...", label:"<task-name>")` so you never disturb the user's active tab or steal focus.
    - Pass explicit `tabId` on every subsequent call whenever running 2+ parallel tasks; call `tabs(action:"list")` if you ever lose track.
+   - **Keep opened tabs open**: Do **NOT** call `tabs(action:"close")` to "clean up" after finishing a task — leave opened tabs alive for the user to inspect or reuse unless the user explicitly asks to close them.
 2. **Learnings first**:
    - Before interacting with a known domain, call `learnings(domain:"...")`. If page behavior has changed, save concise verified fixes back.
 3. **Follow the 3-layer information order**:

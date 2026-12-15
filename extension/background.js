@@ -2653,7 +2653,13 @@ const HANDLERS = {
       return { text: warn + `受控标签页切到 [${id}]${label ? `「${label}」` : ''}` };
     }
     if (p.action === 'close') {
+      const { allowAgentClose } = await chrome.storage.local.get('allowAgentClose');
       const id = await resolveTab(p.tabId, sid, ctx);
+      if (!allowAgentClose) {
+        return {
+          text: `已保留标签页 [${id}] 未关闭：默认禁止 Agent 自动关页（可在 jam-chrome 扩展侧栏开启「允许 Agent 关闭标签页」）。请保留页面供用户查看，不要重复尝试关闭。`,
+        };
+      }
       const warn = await conflictNote(id, sid, ctx);
       await chrome.tabs.remove(id);
       return { text: warn + `已关闭标签页 ${id}` };

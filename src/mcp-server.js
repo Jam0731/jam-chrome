@@ -219,7 +219,8 @@ const TOOLS = [
       'Each agent session has its OWN controlled tab; omitting tabId uses this session\'s. ' +
       'Selecting a tab another session operates warns, not blocks. ' +
       'With 2+ work-lines (a subagent, two accounts) pass tabId explicitly on EVERY call — the implicit slot ' +
-      'is shared with subagents and a sibling can move it. Label each tab; recover the mapping via action:"list".',
+      'is shared with subagents and a sibling can move it. Label each tab; recover the mapping via action:"list". ' +
+      'NEVER call action:"close" to clean up after finishing a task — keep opened tabs open for the user unless explicitly asked to close them.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -531,7 +532,7 @@ LEARNINGS FIRST. Before acting on a site, call \`learnings\` with its domain. No
 
 BATCH BY DEFAULT. Can you predict 2+ steps? Send ONE \`act\`; its repeat/if/assert blocks cover pagination, banners and guards.
 
-TAB DISCIPLINE. Opening a tab? Pass label:"<work-line>" and repeat the returned tabId in your reply. With 2+ work-lines pass tabId on EVERY call. Lost track? tabs(action:"list").
+TAB DISCIPLINE. Opening a tab? Pass label:"<work-line>" and repeat the returned tabId in your reply. With 2+ work-lines pass tabId on EVERY call. Lost track? tabs(action:"list"). Keep opened tabs open — NEVER call tabs(action:"close") unless the user explicitly asks.
 
 Information order:
 1. NETWORK for DATA — \`network\` first, then \`fetch\`.

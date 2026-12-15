@@ -258,7 +258,10 @@ $('reconn').onclick = async () => {
 
 // ---------- 设置 ----------
 
-chrome.storage.local.get('l2Disabled', ({ l2Disabled }) => { $('l2').checked = !l2Disabled; });
+chrome.storage.local.get(['l2Disabled', 'allowAgentClose'], ({ l2Disabled, allowAgentClose }) => {
+  $('l2').checked = !l2Disabled;
+  $('allowClose').checked = !!allowAgentClose;
+});
 
 $('l2').onchange = async (e) => {
   if (!e.target.checked) {
@@ -275,12 +278,17 @@ $('mark').onchange = async (e) => {
   refreshAll();
 };
 
+$('allowClose').onchange = async (e) => {
+  await chrome.storage.local.set({ allowAgentClose: !!e.target.checked });
+};
+
 // ---------- 订阅 ----------
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local') {
     if (changes.jamBrowserName && document.activeElement !== $('bname')) $('bname').value = changes.jamBrowserName.newValue || '';
     if (changes.jamBrowserNote && document.activeElement !== $('bnote')) $('bnote').value = changes.jamBrowserNote.newValue || '';
+    if (changes.allowAgentClose) $('allowClose').checked = !!changes.allowAgentClose.newValue;
     if (changes.jamBrowserName || changes.jamBrowserNote) refreshAll();
     return;
   }
